@@ -3,62 +3,174 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101820">
-<title>KOPERASI LIFE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#171512">
+<title>KOPERASI LIFE - Administration Simulator</title>
 <style>
+:root{
+ --bg:#171512;--wood:#493326;--wood2:#654733;--paper:#e8dfc7;
+ --ink:#28231d;--muted:#b7aa91;--green:#9ca77b;--green2:#c6d18e;
+ --red:#a64c42;--gold:#d5b76a;--line:#6b5842;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101820;color:#eff6e9;font-family:monospace;touch-action:manipulation}
-button{font-family:inherit;cursor:pointer}
-#app{max-width:900px;margin:auto;min-height:100vh;padding:10px}
-header{background:#1c2d38;border:3px solid #405767;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.logo{color:#c9f36d;font-size:21px;font-weight:bold}
+body{
+ margin:0;background:var(--bg);color:#eee6d4;
+ font-family:"Courier New",monospace;font-size:13px;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+#app{max-width:1100px;margin:auto;min-height:100vh;background:#211d18}
+header{
+ padding:10px 13px;background:#30271f;border-bottom:3px solid #72553a;
+ display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.logo{font-size:19px;font-weight:bold;color:#d6c38c;letter-spacing:1px}
+.subtitle{font-size:9px;color:#a99a7e;margin-top:3px}
 .stats{display:flex;gap:5px;flex-wrap:wrap}
-.stat{background:#101a21;border:1px solid #405767;padding:6px 8px;font-size:10px}
-.stat b{display:block;color:#c9f36d;font-size:13px;margin-top:4px}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-nav button{background:#243b48;color:#fff;border:2px solid #496474;padding:13px;font-weight:bold}
-nav button.active{background:#c9f36d;color:#152119;border-color:#c9f36d}
-.page{display:none}
+.stat{background:#191612;border:1px solid #65513b;padding:6px 8px;min-width:67px}
+.stat small{display:block;color:#a99a7e;font-size:9px}
+.stat b{display:block;color:#d6c38c;margin-top:4px;font-size:12px}
+nav{display:grid;grid-template-columns:1fr 1fr;background:#181511;gap:3px;padding:7px}
+nav button{
+ padding:12px;border:1px solid #66513b;background:#35291e;color:#d6c7a7;
+ font-weight:bold;letter-spacing:1px;
+}
+nav button.active{background:#b8a675;color:#241e15}
+.page{display:none;padding:10px}
 .page.active{display:block}
-.panel{background:#1c2d38;border:2px solid #405767;padding:12px;margin-bottom:10px}
-h2{color:#c9f36d;font-size:15px;margin:0 0 10px}
-h3{font-size:13px;margin:0 0 8px;color:#c9f36d}
-small{color:#a9bdc1}
-button.action{background:#c9f36d;color:#152119;border:0;padding:12px;font-weight:bold;min-height:44px}
-button.secondary{background:#304b5b;color:white;border:1px solid #668090;padding:11px;min-height:44px}
-button.danger{background:#a83e45;color:white;border:0;padding:11px;min-height:44px}
-button:disabled{opacity:.4}
-#world{width:100%;height:auto;display:block;background:#9cb68c;border:3px solid #526c60;image-rendering:pixelated;touch-action:pan-y}
-.world-wrap{position:relative}
-.world-label{position:absolute;left:8px;top:8px;background:#14251ddd;padding:6px;font-size:10px;color:#fff}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
-.controls button{width:100%}
-#npcCard{line-height:1.7;font-size:12px}
-.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.info{background:#10202a;padding:8px;border:1px solid #405767;overflow-wrap:anywhere}
-.info small{display:block;font-size:10px}
-.info b{font-size:12px}
-.notice{background:#3b3320;border-left:4px solid #f5c85c;padding:9px;font-size:11px;line-height:1.6;margin:8px 0}
-.good{border-color:#c9f36d;background:#203526}
-.bad{border-color:#ff7070;background:#3b2428}
-#decision{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-#decision button{font-size:11px;padding:10px 4px}
-.upgrades{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.upgrade{background:#10202a;border:2px solid #405767;padding:10px;min-width:0}
-.upgrade b{color:#c9f36d;display:block;margin-bottom:5px}
-.upgrade p{font-size:10px;color:#a9bdc1;min-height:32px}
-.upgrade button{width:100%;font-size:11px}
-.bar{height:8px;background:#405767;margin:7px 0}
-.bar span{display:block;height:100%;background:#c9f36d}
-#toast{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);background:#c9f36d;color:#152119;padding:12px;display:none;z-index:20;font-weight:bold;max-width:90%;text-align:center}
-footer{text-align:center;color:#718b90;font-size:10px;padding:15px}
-@media(max-width:480px){
- #app{padding:6px}
- .logo{font-size:17px}
+.panel{background:#30271f;border:2px solid #68523a;padding:11px;margin-bottom:10px}
+h2{font-size:14px;color:#d6c38c;margin:0 0 10px}
+h3{font-size:12px;color:#d6c38c;margin:0 0 8px}
+.muted{color:#aa9d85}
+.small{font-size:10px}
+button.action{background:#b6aa7a;color:#211b12;border:2px solid #e0d09b;padding:10px;font-weight:bold}
+button.secondary{background:#44372b;color:#eee2c7;border:1px solid #927657;padding:10px}
+button.red{background:#783d35;color:#fff0e6;border:1px solid #bd7162;padding:10px}
+button:disabled{opacity:.35;cursor:not-allowed}
+button:active{transform:translateY(1px)}
+/* ruang pelayanan */
+.office{
+ border:3px solid #756044;background:#77756b;overflow:hidden;
+}
+.officeTop{
+ height:95px;position:relative;overflow:hidden;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 34px,#77756a 35px 37px),
+  repeating-linear-gradient(0deg,#96948a 0 19px,#85847b 20px 22px);
+}
+.officeTop:before{
+ content:"";position:absolute;left:0;right:0;bottom:0;height:16px;
+ background:repeating-linear-gradient(90deg,#5d5c55 0 22px,#77766d 23px 24px);
+}
+.windowLabel{
+ position:absolute;left:10px;top:9px;background:#34352f;color:#d4cba9;
+ padding:7px;font-size:10px;border:2px solid #aaa18b;
+}
+.officeBottom{
+ background:repeating-linear-gradient(0deg,#39281f 0 13px,#4b3328 14px 18px);
+ height:85px;position:relative;
+}
+.counter{
+ position:absolute;bottom:0;left:0;right:0;height:22px;
+ background:#88714d;border-top:4px solid #c0a77b;
+}
+.counter:before{
+ content:"";position:absolute;left:10%;right:10%;top:7px;height:4px;background:#54412e;
+}
+.portraitBox{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+ width:86px;height:83px;border:3px solid #504235;background:#302720;
+}
+#portrait{width:100%;height:100%;image-rendering:pixelated}
+.npcBubble{
+ position:absolute;top:10px;right:9px;max-width:55%;
+ background:#eee3c8;color:#30251d;padding:8px;border:2px solid #4e4030;
+ font-size:10px;line-height:1.4;
+}
+.desk{
+ background:#514333;border:3px solid #9b8058;padding:10px;
+ box-shadow:inset 0 0 0 3px #362a20;
+}
+.deskTitle{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:8px}
+.documentTabs{display:flex;gap:5px;overflow-x:auto;padding-bottom:9px}
+.documentTabs button{
+ white-space:nowrap;background:#30271f;border:1px solid #a58b60;
+ color:#e6d9ba;padding:8px;font-size:10px;
+}
+.documentTabs button.active{background:#d6c9a8;color:#292219}
+.doc{
+ display:none;background:var(--paper);color:var(--ink);
+ border:3px solid #a79a7c;padding:13px;min-height:205px;
+ box-shadow:4px 4px 0 #2a211a;
+}
+.doc.active{display:block}
+.docHead{text-align:center;border-bottom:2px solid #76694e;padding-bottom:8px;margin-bottom:9px}
+.docHead b{font-size:15px;letter-spacing:1px}
+.docHead small{display:block;color:#76694e;margin-top:4px}
+.docGrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.docField{border-bottom:1px dotted #8e8065;padding:5px 2px;font-size:11px;overflow-wrap:anywhere}
+.docField small{display:block;color:#82765d;font-size:9px}
+.docField b{display:block;margin-top:3px}
+.docPortrait{
+ width:66px;height:78px;float:right;border:2px solid #76694e;
+ background:#c1b79e;
+}
+.docPortrait canvas{width:100%;height:100%}
+.stamp{
+ display:inline-block;border:3px solid #9e5045;color:#9e5045;
+ padding:5px 9px;transform:rotate(-8deg);font-weight:bold;
+ letter-spacing:2px;margin:8px 3px;
+}
+.paperNote{font-size:10px;line-height:1.5;color:#655a46;margin-top:10px}
+.caseInfo{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.caseInfo span{font-size:10px;color:#d4c39c}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.actions button{font-size:10px;min-height:43px}
+.notice{background:#453822;border-left:4px solid #d6b765;padding:9px;font-size:11px;line-height:1.5;margin:8px 0}
+.notice.good{border-color:#a8bc7a}
+.notice.bad{border-color:#b65c50}
+.checkList{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.checkItem{background:#201c17;border:1px solid #69553d;padding:8px;font-size:10px}
+.checkItem b{display:block;margin-top:4px;color:#d6c38c}
+.upgradeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.upgrade{
+ background:#201c17;border:2px solid #6d563c;padding:10px;
+}
+.upgrade b{color:#d6c38c}
+.upgrade p{font-size:10px;color:#b8aa8c;line-height:1.5;min-height:43px}
+.upgrade button{width:100%;font-size:10px}
+.level{color:#a9c37b;font-size:10px}
+.lifeRow{display:flex;justify-content:space-between;border-bottom:1px solid #65513b;padding:8px 0;font-size:11px}
+.bar{height:8px;background:#514536;margin:6px 0}
+.bar span{display:block;height:100%;background:#b4bd80}
+.log{font-size:10px;line-height:1.7;color:#b9ad95}
+.modal{
+ position:fixed;inset:0;background:#000c;display:none;
+ align-items:center;justify-content:center;padding:16px;z-index:10;
+}
+.modalBox{background:#30271f;border:3px solid #bca574;padding:18px;width:min(440px,100%)}
+.modalBox h2{color:#e0ca8d}
+.modalBox button{width:100%;margin-top:12px}
+#toast{
+ position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+ background:#d8c58d;color:#241d14;padding:10px 15px;
+ display:none;z-index:20;font-weight:bold;max-width:92%;text-align:center;
+}
+footer{text-align:center;color:#85755b;padding:15px;font-size:9px}
+@media(max-width:600px){
+ header{align-items:flex-start}
+ .logo{font-size:16px}
+ .stats{width:100%}
  .stat{flex:1}
- .upgrades{grid-template-columns:1fr 1fr}
- .panel{padding:9px}
+ .page{padding:7px}
+ .panel{padding:8px}
+ .officeTop{height:76px}
+ .officeBottom{height:73px}
+ .portraitBox{width:72px;height:72px}
+ .npcBubble{font-size:9px;max-width:58%}
+ .doc{padding:9px;min-height:230px}
+ .docField{font-size:10px}
+ .actions button{padding:8px 3px;font-size:9px}
 }
 </style>
 </head>
@@ -67,546 +179,650 @@ footer{text-align:center;color:#718b90;font-size:10px;padding:15px}
 
 <header>
  <div>
-  <div class="logo">▣ KOPERASI LIFE</div>
-  <small>PIXEL OFFICE SIMULATOR</small>
+  <div class="logo">KOPERASI LIFE</div>
+  <div class="subtitle">FIRST PERSON ADMINISTRATION SIMULATOR</div>
  </div>
  <div class="stats">
-  <div class="stat">HARI<b id="day">1</b></div>
-  <div class="stat">UANG<b id="cash">Rp0</b></div>
-  <div class="stat">REPUTASI<b id="rep">50</b></div>
-  <div class="stat">ANGGOTA<b id="members">0</b></div>
+  <div class="stat"><small>HARI</small><b id="day">1</b></div>
+  <div class="stat"><small>UANG</small><b id="cash">Rp0</b></div>
+  <div class="stat"><small>GAJI</small><b id="salary">Rp0</b></div>
+  <div class="stat"><small>REPUTASI</small><b id="rep">50</b></div>
  </div>
 </header>
 
 <nav>
- <button id="gameTab" class="active" onclick="showPage('game')">🏢 PERMAINAN</button>
- <button id="upgradeTab" onclick="showPage('upgrade')">🔧 UPGRADE</button>
+ <button id="tabGame" class="active" onclick="openPage('game')">▣ MEJA KERJA</button>
+ <button id="tabUpgrade" onclick="openPage('upgrade')">⚙ UPGRADE & HIDUP</button>
 </nav>
 
-<!-- MENU PERMAINAN -->
+<!-- MENU 1 -->
 <section id="game" class="page active">
+
  <div class="panel">
-  <div style="display:flex;justify-content:space-between;gap:8px">
-   <h2>KANTOR KOPERASI</h2>
-   <small id="clock">08:00</small>
+  <div class="caseInfo">
+   <h2>LOKET ADMINISTRASI</h2>
+   <span id="clock">08:00</span>
+   <span id="caseNo">BERKAS #001</span>
   </div>
-  <div class="world-wrap">
-   <canvas id="world" width="480" height="300"></canvas>
-   <div class="world-label">KANTOR CABANG • PIXEL WORLD</div>
+
+  <div class="office">
+   <div class="officeTop">
+    <div class="windowLabel">KOPERASI SIMPAN PINJAM<br>RUANG PELAYANAN</div>
+    <div class="npcBubble" id="dialogue">Selamat pagi. Saya ingin mengajukan pinjaman.</div>
+   </div>
+   <div class="officeBottom">
+    <div class="portraitBox"><canvas id="portrait" width="100" height="100"></canvas></div>
+    <div class="counter"></div>
+   </div>
   </div>
-  <div class="controls">
-   <button class="action" onclick="serveNPC()">👋 LAYANI NPC</button>
-   <button class="secondary" onclick="nextDay()">🌙 SELESAI HARI</button>
+
+  <div class="desk">
+   <div class="deskTitle">
+    <b style="color:#e4d2a5;font-size:11px">MEJA PEMERIKSAAN DOKUMEN</b>
+    <span class="small" id="queueLabel">PEMOHON 1</span>
+   </div>
+
+   <div class="documentTabs" id="docTabs">
+    <button class="active" onclick="showDoc('identity',this)">KTP</button>
+    <button onclick="showDoc('member',this)">KARTU ANGGOTA</button>
+    <button onclick="showDoc('loan',this)">FORM PINJAMAN</button>
+    <button onclick="showDoc('savings',this)">BUKU TABUNGAN</button>
+    <button onclick="showDoc('history',this)">RIWAYAT</button>
+   </div>
+
+   <div id="doc-identity" class="doc active"></div>
+   <div id="doc-member" class="doc"></div>
+   <div id="doc-loan" class="doc"></div>
+   <div id="doc-savings" class="doc"></div>
+   <div id="doc-history" class="doc"></div>
+
+   <div class="paperNote">PERHATIAN: Periksa semua dokumen sebelum mengambil keputusan. Kesalahan administrasi dapat mengurangi reputasi dan pendapatan.</div>
   </div>
-  <p style="font-size:10px;color:#a9bdc1">
-   NPC akan datang secara otomatis. Layani NPC yang sudah berada di depan meja pelayanan.
-  </p>
  </div>
 
  <div class="panel">
-  <div style="display:flex;justify-content:space-between">
-   <h2>ANTREAN PELANGGAN</h2>
-   <small id="queueCount">0 / 3</small>
+  <h2>HASIL PEMERIKSAAN DATABASE</h2>
+  <div class="checkList" id="checks">
+   <div class="checkItem">NIK<b>Belum diperiksa</b></div>
+   <div class="checkItem">Keanggotaan<b>Belum diperiksa</b></div>
+   <div class="checkItem">Tunggakan<b>Belum diperiksa</b></div>
+   <div class="checkItem">Kemampuan bayar<b>Belum diperiksa</b></div>
   </div>
-  <div id="queue" style="font-size:12px;color:#a9bdc1">
-   Menunggu pelanggan...
+  <div class="actions">
+   <button class="secondary" onclick="inspectDatabase()">⌕ CEK DATABASE</button>
+   <button class="secondary" onclick="inspectAbility()">▤ CEK KEMAMPUAN</button>
+   <button class="secondary" onclick="inspectHistory()">◷ CEK RIWAYAT</button>
   </div>
+  <div id="analysis" class="notice">Belum ada hasil pemeriksaan. Gunakan alat pemeriksaan di atas.</div>
  </div>
 
- <div class="panel" id="servicePanel">
-  <h2>MEJA PELAYANAN</h2>
-  <div id="service">
-   Belum ada NPC yang sedang dilayani.
+ <div class="panel">
+  <h2>KEPUTUSAN PETUGAS</h2>
+  <div class="actions">
+   <button class="action" onclick="decide('approve')">SETUJUI</button>
+   <button class="secondary" onclick="decide('hold')">TUNDA</button>
+   <button class="red" onclick="decide('reject')">TOLAK</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;gap:8px;margin-top:10px">
+   <button class="secondary" onclick="nextApplicant()">PEMOHON BERIKUTNYA →</button>
+   <button class="secondary" onclick="endWorkday()">AKHIRI HARI</button>
   </div>
  </div>
 
  <div class="panel">
-  <h2>LOG AKTIVITAS</h2>
-  <div id="logs" style="font-size:11px;line-height:1.8;color:#a9bdc1">
-   Kantor baru dibuka.
-  </div>
+  <h2>CATATAN KANTOR</h2>
+  <div id="log" class="log">Kantor dibuka. Menunggu pemohon pertama.</div>
  </div>
 </section>
 
-<!-- MENU UPGRADE -->
+<!-- MENU 2 -->
 <section id="upgrade" class="page">
  <div class="panel">
-  <h2>🔧 PENGEMBANGAN KANTOR</h2>
-  <p style="font-size:11px;color:#a9bdc1">
-   Gunakan uang hasil pelayanan untuk mengembangkan koperasi.
-   Upgrade meningkatkan kapasitas dan penghasilan.
-  </p>
-  <div id="upgradeList" class="upgrades"></div>
+  <h2>UPGRADE KANTOR</h2>
+  <p class="small muted">Kembangkan kantor agar pemeriksaan lebih cepat, gaji meningkat, dan kasus baru semakin beragam.</p>
+  <div class="upgradeGrid" id="upgradeList"></div>
  </div>
+
  <div class="panel">
-  <h2>STATUS KANTOR</h2>
-  <div id="officeStatus" style="font-size:12px;line-height:2"></div>
+  <h2>KEHIDUPAN PETUGAS ADMINISTRASI</h2>
+  <div class="notice">Gaji bukan uang bebas. Kamu harus mengatur kebutuhan hidup sampai hari gajian berikutnya.</div>
+  <div class="lifeRow"><span>Dompet pribadi</span><b id="wallet">Rp0</b></div>
+  <div class="lifeRow"><span>Kesehatan</span><b id="health">100%</b></div>
+  <div class="lifeRow"><span>Energi</span><b id="energy">100%</b></div>
+  <div class="lifeRow"><span>Tempat tinggal</span><b id="housing">Kamar sederhana</b></div>
+  <div class="lifeRow"><span>Biaya hidup harian</span><b id="dailyCost">Rp0</b></div>
+  <div class="lifeRow"><span>Hari menuju gajian</span><b id="payday">7 hari</b></div>
+ </div>
+
+ <div class="panel">
+  <h2>BELANJA KEBUTUHAN</h2>
+  <div class="upgradeGrid" id="lifeShop"></div>
+ </div>
+
+ <div class="panel">
+  <h2>KONDISI KEUANGAN</h2>
+  <div id="finance" class="small" style="line-height:2"></div>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="saveGame()">SIMPAN PROGRES</button>
  </div>
 </section>
 
-<footer>KOPERASI LIFE • SIMULASI FIKTIF • AUTOSAVE AKTIF</footer>
+<footer>KOPERASI LIFE • ENDLESS CAREER SIMULATOR • LOCAL SAVE</footer>
 </div>
+
 <div id="toast"></div>
+<div id="modal" class="modal">
+ <div class="modalBox">
+  <h2 id="modalTitle">HASIL</h2>
+  <div id="modalText" class="small" style="line-height:1.8"></div>
+  <button class="action" onclick="closeModal()">LANJUTKAN</button>
+ </div>
+</div>
 
 <script>
+/* =====================================
+   DATA DAN SAVE GAME
+===================================== */
 const $=id=>document.getElementById(id);
-const money=n=>"Rp"+Math.floor(n).toLocaleString("id-ID");
+const money=n=>"Rp"+Math.floor(n||0).toLocaleString("id-ID");
+const rand=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[rand(0,a.length-1)];
 
-let state={
- day:1,cash:15000000,rep:50,members:4,
- clock:480,queue:[],current:null,logs:[],
- upgrades:{desk:0,capacity:0,marketing:0,security:0},
- totalServed:0,nextNpc:1
+const defaultState={
+ day:1,clock:480,caseNo:1,cash:25000000,salary:2500000,
+ rep:55,wallet:1800000,health:100,energy:100,
+ housing:0,payday:7,served:0,approved:0,
+ upgrades:{scanner:0,desk:0,computer:0,office:0,training:0},
+ life:{food:0,transport:0,medicine:0,comfort:0},
+ current:null,checks:{db:false,ability:false,history:false},
+ logs:[],lastDecision:null
 };
 
-const upgradeData=[
- {id:"desk",name:"MEJA PELAYANAN",desc:"Mempercepat pelayanan dan menambah bonus petugas.",base:1500000,max:5},
- {id:"capacity",name:"RUANG TUNGGU",desc:"Menambah kapasitas NPC dalam antrean.",base:2000000,max:5},
- {id:"marketing",name:"PROMOSI KOPERASI",desc:"Menambah jumlah pelanggan yang datang.",base:2500000,max:5},
- {id:"security",name:"SISTEM DATABASE",desc:"Membantu meningkatkan reputasi dan keamanan data.",base:3000000,max:5}
-];
+let S=structuredClone(defaultState);
+let expected=null;
+let timer=null;
 
-const names=[
- "Budi Santoso","Siti Rahmawati","Agus Pratama","Dewi Lestari",
- "Rudi Hartono","Maya Putri","Andi Saputra","Rina Amelia",
- "Joko Susilo","Nina Kartika","Dimas Prakoso","Lina Marlina",
- "Fajar Nugraha","Tono Wijaya","Ayu Permata"
-];
-
-const jobs=[
- "Pedagang","Karyawan swasta","Wiraswasta","Guru",
- "Petani","Pengemudi","Pemilik warung"
-];
-
-const requests=[
- "Modal usaha","Biaya pendidikan","Renovasi rumah",
- "Modal dagangan","Biaya keluarga","Pembelian peralatan"
-];
-
-const sample=[
- {name:"Budi Santoso",nik:"3273011505900001",job:"Pedagang",income:6000000,saving:2500000,arrears:0,loan:0,registered:true,amount:3000000},
- {name:"Siti Rahmawati",nik:"3273022202880002",job:"Wiraswasta",income:4000000,saving:1200000,arrears:750000,loan:6500000,registered:true,amount:2500000},
- {name:"Agus Pratama",nik:"3273031001850003",job:"Karyawan swasta",income:7000000,saving:3500000,arrears:0,loan:0,registered:true,amount:5000000},
- {name:"Dewi Lestari",nik:"3273040507950004",job:"Guru",income:5000000,saving:800000,arrears:0,loan:0,registered:true,amount:2000000}
-];
-
-let lastTime=Date.now();
-let spawnTimer=0;
-let selectedDecision=false;
-
-function save(){
- try{localStorage.setItem("koperasiLife",JSON.stringify(state))}
- catch(e){}
-}
-
-function load(){
+function loadGame(){
  try{
-  const d=JSON.parse(localStorage.getItem("koperasiLife"));
-  if(d)state={...state,...d};
+  let d=JSON.parse(localStorage.getItem("koperasiLifeFP"));
+  if(d)S={...S,...d,
+   upgrades:{...defaultState.upgrades,...d.upgrades},
+   life:{...defaultState.life,...d.life},
+   checks:{...defaultState.checks,...d.checks}
+  };
  }catch(e){}
 }
-
-function toast(t){
- $("toast").textContent=t;
- $("toast").style.display="block";
- clearTimeout(toast.timer);
- toast.timer=setTimeout(()=>$("toast").style.display="none",2300);
+function saveGame(){
+ try{localStorage.setItem("koperasiLifeFP",JSON.stringify(S));toast("Progres tersimpan.");}
+ catch(e){toast("Penyimpanan tidak tersedia.");}
 }
-
-function showPage(p){
+function log(t){
+ S.logs.unshift("HARI "+S.day+" • "+t);
+ S.logs=S.logs.slice(0,8);
+ $("log").innerHTML=S.logs.map(x=>"› "+esc(x)).join("<br>");
+ saveQuiet();
+}
+function saveQuiet(){
+ try{localStorage.setItem("koperasiLifeFP",JSON.stringify(S));}catch(e){}
+}
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function toast(t){
+ $("toast").textContent=t;$("toast").style.display="block";
+ clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",2200);
+}
+function modal(t,m){
+ $("modalTitle").textContent=t;$("modalText").innerHTML=m;$("modal").style.display="flex";
+}
+function closeModal(){$("modal").style.display="none";}
+function openPage(p){
  $("game").classList.toggle("active",p==="game");
  $("upgrade").classList.toggle("active",p==="upgrade");
- $("gameTab").classList.toggle("active",p==="game");
- $("upgradeTab").classList.toggle("active",p==="upgrade");
- if(p==="upgrade")renderUpgrades();
+ $("tabGame").classList.toggle("active",p==="game");
+ $("tabUpgrade").classList.toggle("active",p==="upgrade");
+ if(p==="upgrade")renderUpgrade();
+ updateUI();
 }
 
-function log(t){
- state.logs.unshift(t);
- state.logs=state.logs.slice(0,7);
- $("logs").innerHTML=state.logs.map(x=>"› "+x).join("<br>");
-}
+/* =====================================
+   NPC DAN DATA KASUS
+===================================== */
+const firstNames=["Budi Santoso","Siti Rahmawati","Agus Pratama","Dewi Lestari","Rudi Hartono","Maya Putri","Andi Saputra","Rina Amelia","Joko Susilo","Nina Kartika","Fajar Nugraha","Lina Marlina","Dimas Prakoso","Ayu Permata","Tono Wijaya","Ratna Sari","Hendra Gunawan","Putri Amelia","Bayu Kurniawan","Wahyu Setiawan"];
+const jobs=["Pedagang","Karyawan swasta","Guru","Pengemudi","Wiraswasta","Petani","Pegawai toko","Teknisi","Penjahit","Pemilik warung"];
+const purposes=["Modal usaha","Biaya pendidikan","Renovasi rumah","Pembelian kendaraan","Modal dagangan","Biaya kesehatan","Kebutuhan keluarga","Pembelian alat kerja"];
+const addresses=["Jakarta Selatan","Jakarta Timur","Bekasi","Depok","Tangerang","Bogor","Jakarta Barat","Jakarta Utara"];
 
-function updateUI(){
- $("day").textContent=state.day;
- $("cash").textContent=money(state.cash);
- $("rep").textContent=state.rep;
- $("members").textContent=state.members;
- $("clock").textContent=
-  String(Math.floor(state.clock/60)).padStart(2,"0")+":"+
-  String(state.clock%60).padStart(2,"0");
+const known=[
+ {name:"Budi Santoso",nik:"3273011505900001",job:"Pedagang",income:6500000,saving:2500000,arrears:0,loan:0,registered:true},
+ {name:"Siti Rahmawati",nik:"3273022202880002",job:"Wiraswasta",income:4200000,saving:1200000,arrears:750000,loan:6500000,registered:true},
+ {name:"Agus Pratama",nik:"3273031001850003",job:"Karyawan swasta",income:7200000,saving:3500000,arrears:0,loan:0,registered:true},
+ {name:"Dewi Lestari",nik:"3273040507950004",job:"Guru",income:5100000,saving:900000,arrears:0,loan:0,registered:true}
+];
+let memberDB=[...known];
 
- $("queueCount").textContent=
-  state.queue.length+" / "+(3+state.upgrades.capacity*2);
-
- $("queue").innerHTML=state.queue.length
-  ?state.queue.map((n,i)=>
-   `<div style="padding:7px;border-bottom:1px solid #405767">
-   👤 ${i+1}. <b>${n.name}</b> — ${n.request}
-   </div>`).join("")
-  :"Belum ada pelanggan.";
-
- save();
- draw();
-}
-
-function random(min,max){
- return Math.floor(Math.random()*(max-min+1))+min;
-}
-
-function createNPC(){
- const base=state.totalServed===0&&state.day===1&&state.nextNpc===1
-  ?sample[0]
-  :null;
-
- let registered=Math.random()<.78;
- let npc;
-
- if(base){
-  npc={...base};
- }else{
-  let arrears=registered&&Math.random()<.24?random(200000,1200000):0;
-  let income=random(2500000,10000000);
-  npc={
-   name:names[random(0,names.length-1)],
-   nik:String(random(3200000000000000,3699999999999999)),
-   job:jobs[random(0,jobs.length-1)],
-   income,
-   saving:random(200000,5000000),
-   arrears,
-   loan:arrears?random(1500000,8000000):0,
-   registered,
-   amount:random(1000000,6000000)
+function makeApplicant(){
+ let n;
+ if(S.caseNo<=4)n={...known[S.caseNo-1]};
+ else{
+  let registered=Math.random()>.19;
+  let income=rand(250,1000)*10000;
+  let arrears=registered&&Math.random()<.24?rand(20,150)*10000:0;
+  let loan=arrears?rand(100,900)*10000:Math.random()<.35?rand(100,500)*10000:0;
+  n={
+   name:pick(firstNames),nik:String(rand(3200000000000000,3699999999999999)),
+   job:pick(jobs),income,saving:rand(10,500)*10000,
+   arrears,loan,registered
   };
  }
-
- npc.id=state.nextNpc++;
- npc.request=requests[random(0,requests.length-1)];
- npc.x=-30;
- npc.targetX=150+state.queue.length*42;
- npc.y=190;
- npc.walk=0;
- npc.state="walking";
- npc.tenor=[6,12,18,24][random(0,3)];
- state.queue.push(npc);
- log(npc.name+" datang ke kantor.");
+ n.address=pick(addresses);
+ n.birth=rand(1970,2000)+"-"+String(rand(1,12)).padStart(2,"0")+"-"+String(rand(1,28)).padStart(2,"0");
+ n.phone="08"+rand(100000000,999999999);
+ n.purpose=pick(purposes);
+ n.amount=rand(100,800)*10000;
+ n.tenor=pick([6,12,18,24]);
+ n.id=n.registered?"KSP-"+String(rand(1000,9999)):"BELUM TERDAFTAR";
+ n.memberSince=n.registered?rand(2019,2025):"-";
+ n.face=rand(0,5);
+ n.monthly=Math.ceil(n.amount/n.tenor*1.12);
+ n.ratio=n.monthly/n.income*100;
+ n.history= n.arrears>0?"Pernah terlambat membayar":"Riwayat pembayaran baik";
+ n.dialogue=pick([
+  "Selamat pagi. Saya ingin mengajukan pinjaman.",
+  "Pak, saya perlu tambahan modal untuk usaha.",
+  "Saya ingin mengajukan pinjaman untuk keluarga.",
+  "Berkas saya sudah lengkap. Mohon diperiksa.",
+  "Saya ingin tahu apakah bisa mendapat pinjaman."
+ ]);
+ return n;
+}
+function newApplicant(){
+ S.current=makeApplicant();
+ S.checks={db:false,ability:false,history:false};
+ expected=null;
+ renderApplicant();
  updateUI();
 }
-
-function spawnNPC(){
- let max=3+state.upgrades.capacity*2;
- if(state.queue.length>=max)return;
- if(state.clock>=1020)return;
- createNPC();
+function renderApplicant(){
+ let n=S.current;if(!n)return;
+ $("caseNo").textContent="BERKAS #"+String(S.caseNo).padStart(3,"0");
+ $("queueLabel").textContent="PEMOHON "+S.caseNo;
+ $("dialogue").textContent=n.dialogue;
+ drawPortrait(n.face);
+ renderDocuments(n);
+ renderChecks();
+ $("analysis").textContent="Belum ada hasil pemeriksaan. Gunakan alat pemeriksaan di atas.";
 }
 
-function serveNPC(){
- if(state.current){
-  toast("Selesaikan pelayanan sebelumnya dulu!");
-  return;
- }
-
- if(!state.queue.length){
-  toast("Belum ada NPC yang datang.");
-  return;
- }
-
- let n=state.queue[0];
- if(n.x<n.targetX-5){
-  toast("Tunggu NPC berjalan ke meja pelayanan.");
-  return;
- }
-
- state.queue.shift();
- state.current=n;
- selectedDecision=false;
- renderService();
- updateUI();
+/* =====================================
+   RESOURCE POTRET PIXEL ART
+===================================== */
+function drawPortrait(seed){
+ let c=$("portrait"),x=c.getContext("2d");
+ x.clearRect(0,0,100,100);
+ x.fillStyle="#4c493f";x.fillRect(0,0,100,100);
+ x.fillStyle=["#756f62","#7d796a","#5b645d","#817263","#6a716d","#796b61"][seed];
+ x.fillRect(5,5,90,95);
+ x.fillStyle="#292622";x.fillRect(25,10,50,35);
+ x.fillRect(19,23,62,40);
+ x.fillStyle=["#bd8664","#d19b72","#9e7059","#d4a47a"][seed%4];
+ x.fillRect(25,30,50,48);
+ x.fillRect(20,40,5,17);x.fillRect(75,40,5,17);
+ x.fillStyle="#34241f";
+ x.fillRect(25,26,50,12);
+ if(seed%2){x.fillRect(20,22,15,18);x.fillRect(65,22,15,18);}
+ x.fillStyle="#30231f";
+ x.fillRect(35,48,8,4);x.fillRect(57,48,8,4);
+ x.fillStyle="#eee0bd";
+ x.fillRect(38,49,4,2);x.fillRect(60,49,4,2);
+ x.fillStyle="#654034";x.fillRect(48,53,5,10);
+ x.fillRect(42,68,16,3);
+ x.fillStyle="#283a3c";x.fillRect(13,81,74,19);
+ x.fillStyle="#d7c5a0";x.fillRect(39,84,22,5);
 }
 
-function renderService(){
- const n=state.current;
- if(!n){
-  $("service").innerHTML="Belum ada NPC yang sedang dilayani.";
-  return;
- }
+/* =====================================
+   RESOURCE DOKUMEN PIXEL-STYLE
+===================================== */
+function docHead(title,sub){
+ return `<div class="docHead"><b>${title}</b><small>${sub}</small></div>`;
+}
+function field(label,value){
+ return `<div class="docField"><small>${label}</small><b>${esc(value)}</b></div>`;
+}
+function renderDocuments(n){
+ $("doc-identity").innerHTML=
+  docHead("KARTU IDENTITAS PENDUDUK","REPUBLIK INDONESIA • DOKUMEN SIMULASI")+
+  `<canvas id="idFace" class="docPortrait" width="100" height="120"></canvas>`+
+  `<div style="font-size:11px;line-height:1.8"><b>PROVINSI DKI JAKARTA</b><br>IDENTITAS PENDUDUK<br><br></div>`+
+  `<div class="docGrid">
+  ${field("NIK",n.nik)}${field("NAMA",n.name)}
+  ${field("TEMPAT / TANGGAL LAHIR",n.address+" / "+n.birth)}
+  ${field("PEKERJAAN",n.job)}
+  ${field("ALAMAT",n.address)}
+  ${field("TELEPON",n.phone)}
+  </div><div class="paperNote">DOKUMEN SIMULASI • PERIKSA KECocokan NAMA DAN NOMOR IDENTITAS.</div>`;
 
- $("service").innerHTML=`
- <div style="font-size:14px;color:#c9f36d;font-weight:bold;margin-bottom:8px">
-  👤 ${n.name}
- </div>
- <div class="info-grid">
-  <div class="info"><small>NIK</small><b>${n.nik}</b></div>
-  <div class="info"><small>PEKERJAAN</small><b>${n.job}</b></div>
-  <div class="info"><small>PENGHASILAN</small><b>${money(n.income)}</b></div>
-  <div class="info"><small>SIMPANAN</small><b>${money(n.saving)}</b></div>
-  <div class="info"><small>SISA PINJAMAN</small><b>${money(n.loan)}</b></div>
-  <div class="info"><small>TUNGGAKAN</small><b style="color:${n.arrears?"#ff7070":"#c9f36d"}">${money(n.arrears)}</b></div>
- </div>
- <div class="notice">
-  STATUS DATABASE: <b>${n.registered?"ANGGOTA TERDAFTAR":"BELUM TERDAFTAR"}</b><br>
-  KEPERLUAN: <b>${n.request}</b><br>
-  JUMLAH PENGAJUAN: <b>${money(n.amount)}</b><br>
-  TENOR: <b>${n.tenor} BULAN</b>
- </div>
- <div id="loanCalc" class="notice"></div>
- <div id="decision">
-  <button class="action" onclick="decision('approve')">SETUJUI</button>
-  <button class="secondary" onclick="decision('hold')">TUNDA</button>
-  <button class="danger" onclick="decision('reject')">TOLAK</button>
- </div>
- <p style="font-size:10px;color:#a9bdc1">
-  Periksa status anggota, tunggakan, penghasilan, dan kemampuan membayar.
- </p>
- `;
- calculate();
+ $("doc-member").innerHTML=
+  docHead("KARTU ANGGOTA KOPERASI","KOPERASI SEJAHTERA • MEMBER CARD")+
+  `<div style="display:flex;justify-content:space-between;align-items:center">
+   <b style="font-size:13px;color:#79633f">KSP SEJAHTERA</b>
+   <span class="stamp">${n.registered?"VALID":"TIDAK TERDAFTAR"}</span>
+  </div><div class="docGrid">
+  ${field("ID ANGGOTA",n.id)}
+  ${field("NAMA",n.name)}
+  ${field("NIK",n.nik)}
+  ${field("BERGABUNG",n.memberSince)}
+  ${field("STATUS",n.registered?"AKTIF":"TIDAK ADA DATA")}
+  ${field("PEKERJAAN",n.job)}
+  </div><div class="paperNote">Kartu ini merupakan resource visual fiktif untuk permainan.</div>`;
+
+ $("doc-loan").innerHTML=
+  docHead("FORMULIR PENGAJUAN PINJAMAN","UNIT SIMPAN PINJAM • FORM 07-B")+
+  `<div class="docGrid">
+  ${field("NAMA PEMOHON",n.name)}
+  ${field("NIK",n.nik)}
+  ${field("KEPERLUAN",n.purpose)}
+  ${field("JUMLAH DIAJUKAN",money(n.amount))}
+  ${field("TENOR",n.tenor+" BULAN")}
+  ${field("ESTIMASI CICILAN",money(n.monthly))}
+  ${field("PENGHASILAN",money(n.income))}
+  ${field("RASIO CICILAN",n.ratio.toFixed(1)+"%")}
+  </div><div class="paperNote">Tanda tangan pemohon: __________________<br>Catatan petugas: ________________________</div>`;
+
+ $("doc-savings").innerHTML=
+  docHead("BUKU TABUNGAN ANGGOTA","KSP SEJAHTERA • SIMPANAN")+
+  `<div style="text-align:center;font-size:10px;margin-bottom:10px">BUKU TABUNGAN SIMULASI</div>
+  <div class="docGrid">
+  ${field("NAMA",n.name)}
+  ${field("NOMOR ANGGOTA",n.id)}
+  ${field("SALDO SIMPANAN",money(n.saving))}
+  ${field("SISA PINJAMAN",money(n.loan))}
+  ${field("TUNGGAKAN",money(n.arrears))}
+  ${field("STATUS",n.registered?"TERCATAT":"TIDAK DITEMUKAN")}
+  </div><div class="paperNote">Catatan: saldo dan data merupakan data fiktif permainan.</div>`;
+
+ $("doc-history").innerHTML=
+  docHead("RIWAYAT PEMBAYARAN","ARSIP KREDIT ANGGOTA")+
+  `<div class="docGrid">
+  ${field("NAMA",n.name)}
+  ${field("ID ANGGOTA",n.id)}
+  ${field("PINJAMAN BERJALAN",money(n.loan))}
+  ${field("TUNGGAKAN",money(n.arrears))}
+  ${field("RIWAYAT",n.history)}
+  ${field("STATUS PEMERIKSAAN",n.arrears>0?"PERLU KLARIFIKASI":"TIDAK ADA TUNGGAKAN")}
+  </div><div class="paperNote">Periksa riwayat keterlambatan sebelum memberikan keputusan.</div>`;
+
+ let c=$("idFace"),x=c.getContext("2d");
+ x.fillStyle="#c4b99c";x.fillRect(0,0,100,120);
+ x.fillStyle="#76604c";x.fillRect(25,12,50,38);
+ x.fillStyle="#bd896a";x.fillRect(29,29,42,53);
+ x.fillStyle="#332821";x.fillRect(33,46,9,4);x.fillRect(57,46,9,4);
+ x.fillRect(45,68,12,3);x.fillRect(20,82,60,38);
 }
 
-function calculate(){
- let n=state.current;
- if(!n)return;
- let monthly=Math.ceil(n.amount/n.tenor*1.12);
- let ratio=monthly/n.income*100;
- $("loanCalc").innerHTML=
-  "ESTIMASI ANGSURAN: <b>"+money(monthly)+"/bulan</b><br>"+
-  "RASIO PENGHASILAN: <b>"+ratio.toFixed(1)+"%</b><br>"+
-  "KAS TERSEDIA: <b>"+money(state.cash)+"</b>";
- n.monthly=monthly;
- n.ratio=ratio;
+/* =====================================
+   DOKUMEN TAB
+===================================== */
+function showDoc(id,btn){
+ document.querySelectorAll(".doc").forEach(d=>d.classList.remove("active"));
+ $("doc-"+id).classList.add("active");
+ document.querySelectorAll(".documentTabs button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+}
+window.showDoc=showDoc;
+
+/* =====================================
+   PEMERIKSAAN ADMINISTRASI
+===================================== */
+function renderChecks(){
+ let n=S.current;if(!n)return;
+ let items=[
+  ["NIK",S.checks.db?(n.registered?"DITEMUKAN":"TIDAK DITEMUKAN"):"BELUM DIPERIKSA"],
+  ["KEANGGOTAAN",S.checks.db?(n.registered?"AKTIF":"BELUM TERDAFTAR"):"BELUM DIPERIKSA"],
+  ["TUNGGAKAN",S.checks.history?(n.arrears?money(n.arrears):"BERSIH"):"BELUM DIPERIKSA"],
+  ["KEMAMPUAN BAYAR",S.checks.ability?n.ratio.toFixed(1)+"%":"BELUM DIPERIKSA"]
+ ];
+ $("checks").innerHTML=items.map(x=>`<div class="checkItem">${x[0]}<b>${x[1]}</b></div>`).join("");
+}
+function inspectDatabase(){
+ let n=S.current;if(!n)return;
+ S.checks.db=true;
+ renderChecks();
+ $("analysis").className="notice "+(n.registered?"good":"bad");
+ $("analysis").innerHTML=n.registered?
+  "NIK ditemukan dalam database. Status anggota aktif. ID: <b>"+n.id+"</b>.":
+  "NIK tidak ditemukan. Pemohon belum terdaftar. Pengajuan pinjaman tidak dapat langsung disetujui.";
+ log("Database diperiksa untuk "+n.name+".");
+}
+function inspectAbility(){
+ let n=S.current;if(!n)return;
+ S.checks.ability=true;
+ renderChecks();
+ $("analysis").className="notice "+(n.ratio<=30?"good":n.ratio<=40?"":"bad");
+ $("analysis").innerHTML=
+  "Estimasi angsuran: <b>"+money(n.monthly)+"</b> per bulan.<br>"+
+  "Penghasilan: <b>"+money(n.income)+"</b>.<br>"+
+  "Rasio cicilan: <b>"+n.ratio.toFixed(1)+"%</b>.<br>"+
+  (n.ratio<=30?"Rasio dalam batas simulasi.":n.ratio<=40?"Rasio perlu pemeriksaan lebih lanjut.":"Rasio terlalu tinggi.");
+ log("Kemampuan bayar diperiksa.");
+}
+function inspectHistory(){
+ let n=S.current;if(!n)return;
+ S.checks.history=true;
+ renderChecks();
+ $("analysis").className="notice "+(n.arrears?"bad":"good");
+ $("analysis").innerHTML=n.arrears?
+  "PERINGATAN: Terdapat tunggakan sebesar <b>"+money(n.arrears)+"</b>. Riwayat pembayaran perlu diklarifikasi.":
+  "Tidak ada tunggakan tercatat. Riwayat pembayaran dalam kondisi baik pada data simulasi.";
+ log("Riwayat pembayaran diperiksa.");
 }
 
+/* =====================================
+   ATURAN KEPUTUSAN
+===================================== */
 function expectedDecision(n){
  if(!n.registered)return "hold";
  if(n.arrears>0)return "hold";
- if(n.ratio>40)return "reject";
+ if(n.ratio>45)return "reject";
  if(n.ratio>30)return "hold";
- if(n.amount>state.cash)return "hold";
+ if(n.amount>S.cash)return "hold";
  return "approve";
 }
-
-function decision(action){
- let n=state.current;
- if(!n||selectedDecision)return;
- selectedDecision=true;
-
- let expected=expectedDecision(n);
+function decide(action){
+ let n=S.current;if(!n)return;
+ if(!S.checks.db||!S.checks.ability||!S.checks.history){
+  toast("Periksa ketiga bagian data terlebih dahulu.");return;
+ }
+ expected=expectedDecision(n);
  let correct=action===expected;
- let bonus=100000+state.upgrades.desk*50000;
-
+ let reward=correct?Math.round(S.salary*.035):0;
  if(correct){
-  state.rep=Math.min(100,state.rep+2+state.upgrades.security);
-  state.cash+=bonus;
-  state.totalServed++;
-
+  S.rep=Math.min(100,S.rep+2+S.upgrades.training);
+  S.wallet+=reward;
+  S.served++;
   if(action==="approve"){
-   state.cash-=n.amount;
-   log("Pinjaman disetujui: "+n.name);
-   toast("Keputusan tepat! Pinjaman disetujui.");
-  }else if(action==="hold"){
-   log("Pengajuan ditunda: "+n.name);
-   toast("Keputusan tepat! Pengajuan ditunda.");
-  }else{
-   log("Pengajuan ditolak: "+n.name);
-   toast("Keputusan tepat! Pengajuan ditolak.");
+   S.cash-=n.amount;
+   S.approved++;
+   memberDB.push({name:n.name,nik:n.nik});
   }
-
-  state.members+=action==="approve"?1:0;
+  log("Keputusan "+action+" benar untuk "+n.name+". Bonus "+money(reward)+".");
+  modal("KEPUTUSAN BENAR",
+   "Keputusan kamu sesuai dengan hasil pemeriksaan.<br>"+
+   "Pemohon: <b>"+esc(n.name)+"</b><br>"+
+   "Keputusan: <b>"+action.toUpperCase()+"</b><br>"+
+   "Bonus kinerja: <b>"+money(reward)+"</b>");
  }else{
-  state.rep=Math.max(0,state.rep-7);
-  state.cash=Math.max(0,state.cash-150000);
-  log("Kesalahan keputusan: "+n.name);
-  toast("Keputusan kurang tepat! Reputasi turun.");
+  S.rep=Math.max(0,S.rep-7);
+  S.wallet=Math.max(0,S.wallet-50000);
+  log("Kesalahan keputusan untuk "+n.name+".");
+  modal("KEPUTUSAN SALAH",
+   "Keputusan yang lebih tepat berdasarkan data simulasi adalah <b>"+expected.toUpperCase()+"</b>.<br>"+
+   "Reputasi berkurang 7 poin.<br>Bonus tidak diberikan.");
  }
-
- state.current=null;
- renderService();
+ S.lastDecision=action;
  updateUI();
 }
-
-function nextDay(){
- if(state.current||state.queue.length){
-  if(!confirm("Masih ada pelanggan. Akhiri hari dan tinggalkan antrean?"))return;
-  state.queue=[];
-  state.current=null;
+function nextApplicant(){
+ if(S.current){
+  if(!confirm("Lewati pemohon ini tanpa keputusan?"))return;
+  S.rep=Math.max(0,S.rep-2);
+  log("Pemohon dilewati: "+S.current.name+".");
  }
-
- let income=500000+state.upgrades.marketing*200000;
- state.cash+=income;
- state.day++;
- state.clock=480;
- log("Hari kerja baru dimulai. Bonus operasional "+money(income));
- toast("Hari "+state.day+" dimulai!");
- updateUI();
- renderService();
+ S.caseNo++;
+ S.current=null;
+ newApplicant();
+ toast("Berkas pemohon berikutnya tiba.");
+}
+function endWorkday(){
+ modal("AKHIR HARI","Hari kerja belum selesai. Tekan tombol lanjutkan, lalu pilih pemohon berikutnya atau tunggu pergantian hari melalui jam kerja.");
 }
 
-function renderUpgrades(){
- $("upgradeList").innerHTML=upgradeData.map(u=>{
-  let level=state.upgrades[u.id];
-  let cost=u.base*(level+1);
-  let full=level>=u.max;
-  return `
-  <div class="upgrade">
+/* =====================================
+   UPGRADE KANTOR
+===================================== */
+const upgrades=[
+ {id:"scanner",name:"PEMINDAI DOKUMEN",desc:"Membantu pemeriksaan identitas dan dokumen lebih cepat.",cost:1800000,max:5},
+ {id:"desk",name:"MEJA ADMINISTRASI",desc:"Meningkatkan bonus kinerja per pengajuan yang benar.",cost:1500000,max:5},
+ {id:"computer",name:"KOMPUTER DATABASE",desc:"Meningkatkan gaji dasar petugas.",cost:3000000,max:5},
+ {id:"office",name:"RENOVASI KANTOR",desc:"Meningkatkan reputasi kantor dan peluang kasus lebih besar.",cost:4500000,max:5},
+ {id:"training",name:"PELATIHAN ADMINISTRASI",desc:"Meningkatkan reputasi dari keputusan yang benar.",cost:2200000,max:5}
+];
+function renderUpgrade(){
+ $("upgradeList").innerHTML=upgrades.map(u=>{
+  let l=S.upgrades[u.id],cost=u.cost*(l+1);
+  return `<div class="upgrade">
    <b>${u.name}</b>
    <p>${u.desc}</p>
-   <small>LEVEL ${level}/${u.max}</small>
-   <div class="bar"><span style="width:${level/u.max*100}%"></span></div>
-   <p>${full?"LEVEL MAKSIMUM": "Harga: "+money(cost)}</p>
-   <button class="${full?"secondary":"action"}" ${full?"disabled":""}
-    onclick="buyUpgrade('${u.id}')">
-    ${full?"MAKSIMUM":"BELI UPGRADE"}
+   <div class="level">LEVEL ${l}/${u.max}</div>
+   <div class="bar"><span style="width:${l/u.max*100}%"></span></div>
+   <p>${l>=u.max?"LEVEL MAKSIMUM":money(cost)}</p>
+   <button class="action" ${l>=u.max?"disabled":""} onclick="buyUpgrade('${u.id}')">
+   ${l>=u.max?"MAKSIMUM":"BELI UPGRADE"}
    </button>
   </div>`;
  }).join("");
-
- $("officeStatus").innerHTML=`
-  <div>Meja pelayanan: Level ${state.upgrades.desk}</div>
-  <div>Kapasitas antrean: ${3+state.upgrades.capacity*2} NPC</div>
-  <div>Daya tarik pelanggan: Level ${state.upgrades.marketing}</div>
-  <div>Keamanan database: Level ${state.upgrades.security}</div>
-  <div>Total pelayanan: ${state.totalServed}</div>
- `;
+ renderLife();
+}
+function buyUpgrade(id){
+ let u=upgrades.find(x=>x.id===id),l=S.upgrades[id];
+ if(l>=u.max)return;
+ let cost=u.cost*(l+1);
+ if(S.cash<cost){toast("Kas koperasi tidak cukup.");return;}
+ S.cash-=cost;S.upgrades[id]++;
+ if(id==="computer")S.salary+=250000;
+ if(id==="office")S.rep=Math.min(100,S.rep+3);
+ log("Upgrade dibeli: "+u.name+".");
+ renderUpgrade();updateUI();toast("Upgrade berhasil!");
 }
 
-function buyUpgrade(id){
- let u=upgradeData.find(x=>x.id===id);
- let level=state.upgrades[id];
- if(level>=u.max)return;
- let cost=u.base*(level+1);
+/* =====================================
+   KEHIDUPAN PETUGAS
+===================================== */
+const shop=[
+ {id:"food",name:"BELI MAKANAN",desc:"Mengisi energi dan menjaga kesehatan.",cost:75000},
+ {id:"transport",name:"TRANSPORTASI",desc:"Membayar biaya perjalanan kerja.",cost:50000},
+ {id:"medicine",name:"OBAT & KESEHATAN",desc:"Memulihkan kondisi kesehatan.",cost:150000},
+ {id:"comfort",name:"KEBUTUHAN RUMAH",desc:"Meningkatkan kenyamanan hidup.",cost:200000}
+];
+function renderLife(){
+ $("wallet").textContent=money(S.wallet);
+ $("health").textContent=S.health+"%";
+ $("energy").textContent=S.energy+"%";
+ $("housing").textContent=["Kamar sederhana","Kos nyaman","Apartemen kecil","Apartemen modern","Rumah pribadi"][S.housing]||"Kamar sederhana";
+ $("dailyCost").textContent=money(80000+S.housing*25000);
+ $("payday").textContent=S.payday+" hari";
+ $("lifeShop").innerHTML=shop.map(x=>`
+  <div class="upgrade">
+   <b>${x.name}</b><p>${x.desc}</p>
+   <p>Harga: ${money(x.cost)}</p>
+   <button class="action" onclick="buyLife('${x.id}')">BELI</button>
+  </div>`).join("");
+ $("finance").innerHTML=
+  "Uang pribadi: "+money(S.wallet)+"<br>"+
+  "Gaji dasar: "+money(S.salary)+"<br>"+
+  "Reputasi: "+S.rep+"/100<br>"+
+  "Pengajuan berhasil dilayani: "+S.served+"<br>"+
+  "Pinjaman disetujui: "+S.approved+"<br>"+
+  "Upgrade komputer: Level "+S.upgrades.computer;
+}
+function buyLife(id){
+ let x=shop.find(a=>a.id===id);
+ if(S.wallet<x.cost){toast("Uang pribadi tidak cukup.");return;}
+ S.wallet-=x.cost;
+ if(id==="food"){S.energy=Math.min(100,S.energy+35);S.health=Math.min(100,S.health+5);}
+ if(id==="transport"){S.energy=Math.min(100,S.energy+10);}
+ if(id==="medicine"){S.health=Math.min(100,S.health+35);}
+ if(id==="comfort"){S.health=Math.min(100,S.health+8);}
+ S.life[id]++;
+ renderLife();updateUI();toast("Kebutuhan berhasil dibeli.");
+}
 
- if(state.cash<cost){
-  toast("Uang koperasi belum mencukupi!");
+/* =====================================
+   WAKTU, GAJIAN, DAN ENDLESS
+===================================== */
+function passDay(){
+ S.day++;
+ S.clock=480;
+ S.payday--;
+ S.energy=Math.max(0,S.energy-8);
+ S.health=Math.max(0,S.health-2);
+ let cost=80000+S.housing*25000;
+ S.wallet-=cost;
+ log("Biaya hidup harian: "+money(cost)+".");
+ if(S.wallet<0){
+  S.health=Math.max(0,S.health-8);
+  S.rep=Math.max(0,S.rep-2);
+  S.wallet=0;
+ }
+ if(S.payday<=0){
+  S.wallet+=S.salary;
+  S.payday=7;
+  modal("HARI GAJIAN",
+   "Gaji bulanan diterima!<br>Masuk ke dompet: <b>"+money(S.salary)+"</b>.<br>"+
+   "Atur uang untuk kebutuhan hidup berikutnya.");
+  log("Gaji diterima: "+money(S.salary)+".");
+ }
+ if(S.health<=0||S.rep<=0){
+  S.health=Math.max(10,S.health);
+  S.rep=Math.max(10,S.rep);
+  S.wallet=Math.max(0,S.wallet-200000);
+  modal("PERINGATAN KONDISI PETUGAS",
+   "Kondisi petugas memburuk. Kamu mendapat teguran dan harus membayar biaya pemulihan Rp200.000.");
+ }
+ if(S.energy<25){
+  S.energy=25;
+  S.health=Math.max(0,S.health-3);
+ }
+ saveQuiet();updateUI();renderLife();
+}
+function tick(){
+ if(S.clock>=1020){
+  passDay();
   return;
  }
-
- state.cash-=cost;
- state.upgrades[id]++;
- log("Upgrade "+u.name+" berhasil dibeli.");
- toast("Upgrade berhasil!");
- updateUI();
- renderUpgrades();
+ S.clock++;
+ if(S.clock%60===0)updateUI();
+}
+function updateUI(){
+ $("day").textContent=S.day;
+ $("clock").textContent=String(Math.floor(S.clock/60)).padStart(2,"0")+":"+String(S.clock%60).padStart(2,"0");
+ $("cash").textContent=money(S.cash);
+ $("salary").textContent=money(S.salary);
+ $("rep").textContent=S.rep;
+ if($("upgrade").classList.contains("active"))renderLife();
+ saveQuiet();
 }
 
-function nextSpawnDelay(){
- return Math.max(5,15-state.upgrades.marketing*2);
-}
-
-/* PIXEL WORLD */
-const canvas=$("world");
-const ctx=canvas.getContext("2d");
-
-function rect(x,y,w,h,c){
- ctx.fillStyle=c;
- ctx.fillRect(Math.round(x),Math.round(y),w,h);
-}
-
-function person(x,y,shirt,skin="#e7ad7d",scale=1){
- let s=scale;
- rect(x-5*s,y-23*s,10*s,10*s,skin);
- rect(x-6*s,y-13*s,12*s,13*s,shirt);
- rect(x-5*s,y,4*s,8*s,"#28333b");
- rect(x+1*s,y,4*s,8*s,"#28333b");
- rect(x-6*s,y-24*s,12*s,4*s,"#29252b");
- rect(x-9*s,y-9*s,3*s,9*s,skin);
- rect(x+6*s,y-9*s,3*s,9*s,skin);
-}
-
-function draw(){
- ctx.clearRect(0,0,480,300);
-
- // lantai
- rect(0,0,480,300,"#9cb68c");
- for(let y=0;y<300;y+=24){
-  for(let x=0;x<480;x+=24){
-   rect(x,y,23,23,(x+y)%48===0?"#a7c296":"#99b58a");
-  }
- }
-
- // dinding
- rect(0,0,480,28,"#344e4e");
- rect(0,28,480,5,"#d4c49b");
- rect(12,40,130,65,"#547f83");
- rect(18,46,118,52,"#8eb9b2");
- rect(165,42,150,38,"#344b4e");
- rect(175,50,130,20,"#c9f36d");
- rect(340,40,125,65,"#547f83");
- rect(346,46,113,52,"#8eb9b2");
-
- // pintu
- rect(215,28,50,65,"#70513b");
- rect(221,34,38,57,"#a57b52");
- rect(250,60,4,4,"#f4d26d");
-
- // tanaman
- rect(25,125,24,20,"#74533b");
- rect(30,110,14,16,"#388a4e");
- rect(375,125,24,20,"#74533b");
- rect(380,110,14,16,"#388a4e");
-
- // meja pelayanan
- rect(160,155,170,34,"#66432d");
- rect(155,151,180,9,"#b98751");
- rect(170,189,12,28,"#543b2c");
- rect(315,189,12,28,"#543b2c");
- rect(220,135,65,16,"#d4b86e");
- rect(229,139,47,7,"#435a45");
-
- // kursi
- rect(70,185,40,8,"#65432d");
- rect(75,193,5,18,"#503727");
- rect(100,193,5,18,"#503727");
-
- // petugas
- person(245,145,"#3e75b9","#dba47a",1.35);
-
- // NPC antrean
- state.queue.forEach((n,i)=>{
-  person(n.x,n.y,i%2?"#bd7955":"#d5a44c");
- });
-
- if(state.current){
-  person(200,145,"#c77d54");
- }
-
- // tulisan
- ctx.fillStyle="#21362f";
- ctx.font="bold 10px monospace";
- ctx.fillText("MEJA PELAYANAN",180,225);
- ctx.fillText("PINTU MASUK",10,270);
- ctx.fillText("RUANG TUNGGU",360,270);
-}
-
-/* GAME LOOP */
-function loop(){
- let now=Date.now();
- let dt=Math.min((now-lastTime)/1000,.1);
- lastTime=now;
-
- if(state.clock<1020){
-  state.clock+=dt*2;
-  spawnTimer+=dt;
-  if(spawnTimer>nextSpawnDelay()){
-   spawnTimer=0;
-   spawnNPC();
-  }
- }
-
- state.queue.forEach((n,i)=>{
-  let target=150+i*42;
-  n.targetX=target;
-  if(n.x<target)n.x+=dt*35;
-  else n.state="waiting";
- });
-
- updateUI();
- requestAnimationFrame(loop);
-}
-
-load();
-renderUpgrades();
-renderService();
+/* =====================================
+   START GAME
+===================================== */
+loadGame();
+if(!S.current)newApplicant();
+else renderApplicant();
 updateUI();
-requestAnimationFrame(loop);
+renderUpgrade();
+$("log").innerHTML=S.logs.map(x=>"› "+esc(x)).join("<br>")||"Kantor dibuka.";
+setInterval(tick,2500);
 </script>
 </body>
 </html>
